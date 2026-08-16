@@ -62,6 +62,7 @@ export function UpcomingMeetings({
                         <form action={quickAddContact}>
                           <input type="hidden" name="name" value={attendee.name || attendee.email} />
                           <input type="hidden" name="email" value={attendee.email} />
+                          <input type="hidden" name="anchor" value="public-bio" />
                           <button type="submit" className="text-muted-foreground underline decoration-dotted">
                             add &amp; research
                           </button>

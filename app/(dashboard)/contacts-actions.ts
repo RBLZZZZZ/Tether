@@ -4,8 +4,10 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
-/** Bare-bones contact from a calendar attendee who isn't in the CRM yet, so the
- * user can jump straight to generating a pre-meeting public bio on them. */
+/** Bare-bones contact with no interaction/notes yet — used both for manually
+ * adding someone from the home page, and for quick-adding a calendar
+ * attendee who isn't in the CRM yet (which also jumps straight to the public
+ * bio section via the optional `anchor` field, to start pre-meeting research). */
 export async function quickAddContact(formData: FormData) {
   const supabase = await createClient();
   const {
@@ -30,7 +32,8 @@ export async function quickAddContact(formData: FormData) {
   if (error || !data) redirect("/");
 
   revalidatePath("/");
-  redirect(`/contacts/${data.id}#public-bio`);
+  const anchor = String(formData.get("anchor") ?? "").trim();
+  redirect(`/contacts/${data.id}${anchor ? `#${anchor}` : ""}`);
 }
 
 /** Manual edit form on the contact page — full replacement of the editable

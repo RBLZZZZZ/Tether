@@ -4,6 +4,7 @@ import { ContactCard } from "@/components/ContactCard";
 import { ContactTable } from "@/components/ContactTable";
 import { UpcomingMeetings } from "@/components/UpcomingMeetings";
 import { disconnectGoogleCalendar } from "./google-actions";
+import { quickAddContact } from "./contacts-actions";
 import { getGoogleConnection, getUpcomingMeetings, getValidAccessToken } from "@/lib/googleCalendar";
 import { todayDateInputValue } from "@/lib/dates";
 import type { Contact } from "@/lib/types";
@@ -181,6 +182,31 @@ export default async function HomePage({
       >
         Log new interaction
       </Link>
+
+      <details className="rounded-lg border border-border bg-card p-3 text-sm">
+        <summary className="cursor-pointer font-medium">+ Add a contact</summary>
+        <form action={quickAddContact} className="mt-2 flex flex-col gap-2 sm:flex-row">
+          <input
+            type="text"
+            name="name"
+            placeholder="Name"
+            required
+            className="min-w-0 flex-1 rounded-md border border-input bg-background px-3 py-2"
+          />
+          <input
+            type="email"
+            name="email"
+            placeholder="Email (optional)"
+            className="min-w-0 flex-1 rounded-md border border-input bg-background px-3 py-2"
+          />
+          <button
+            type="submit"
+            className="rounded-md bg-primary px-3 py-2 font-medium text-primary-foreground"
+          >
+            Add
+          </button>
+        </form>
+      </details>
 
       {!!dueCount && (
         <Link
